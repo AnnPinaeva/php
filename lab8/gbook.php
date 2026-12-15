@@ -1,32 +1,53 @@
 <?php
 declare(strict_types=1);
 
-/** Возвращает строку из формы без пробелов по краям. */
+/**
+ * Читает строковое поле формы и убирает пробелы по краям.
+ *
+ * @param string $key Имя поля в массиве $_POST.
+ * @return string Значение поля или пустая строка, если нет текстового значения.
+ */
 function field(string $key): string
 {
     $value = $_POST[$key] ?? '';
     return is_string($value) ? trim($value) : '';
 }
 
-/** Экранирует текст для вывода в HTML, сохраняя уже обработанные сущности. */
+/**
+ * Готовит текст к выводу в HTML без повторного кодирования сущностей.
+ *
+ * @param string $text Текст из формы или из таблицы msgs.
+ * @return string Текст для вывода на странице.
+ */
 function html(string $text): string
 {
     return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
 }
 
-/** Подготавливает текст формы для строкового литерала MySQL после установки кодировки. */
+/**
+ * Экранирует текст формы для вставки в строковый литерал MySQL.
+ *
+ * @param mysqli $db Соединение с установленной кодировкой.
+ * @param string $text Проверенное значение поля.
+ * @return string Значение без внешних кавычек для INSERT.
+ */
 function sqlText(mysqli $db, string $text): string
 {
     return mysqli_real_escape_string($db, html($text));
 }
 
-/** Перенаправляет на чистый адрес, чтобы обновление страницы не повторяло действие. */
+/**
+ * Запрашивает страницу заново после изменения данных, чтобы не повторить операцию.
+ *
+ * @return void После отправки заголовка скрипт завершает работу.
+ */
 function redirectToBook(): void
 {
     header('Location: gbook.php', true, 303);
     exit;
 }
 
+// Один токен на сеанс связывает форму и ссылки удаления с открытой книгой.
 session_start();
 $_SESSION['token'] ??= bin2hex(random_bytes(32));
 $token = $_SESSION['token'];
@@ -47,6 +68,7 @@ if ($method === 'POST' || $isDelete) {
     }
 }
 
+// Параметры подключения хранятся в config.php. Образец находится в config-sample.php.
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 try {
     if (!is_file(__DIR__ . '/config.php')) {
@@ -78,6 +100,7 @@ try {
         }
     }
 
+    // Изменения обрабатываем до выборки, пока можно отправить заголовок Location.
     // Задание 3. Удаление по положительному целочисленному идентификатору.
     if ($isDelete) {
         $id = filter_var($_GET['del'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -89,6 +112,7 @@ try {
 
     // Задание 2. Сначала показываем новые сообщения.
     $result = mysqli_query($db, 'SELECT id, name, email, msg FROM msgs ORDER BY id DESC');
+    // Результат SELECT уже получен целиком, поэтому соединение можно закрыть.
     mysqli_close($db);
     $count = mysqli_num_rows($result);
 } catch (RuntimeException $exception) {
@@ -107,7 +131,8 @@ try {
 <body>
 <main>
     <header>
-        <p class="label">Лабораторная работа № 8</p>
+        <nav><a href="../index.php">Все работы</a> · <a href="https://github.com/AnnPinaeva/php/tree/main/lab8">Исходный код</a></nav>
+        <p class="label">Лабораторная работа №8</p>
         <h1>Гостевая книга</h1>
     </header>
     <div class="columns">
@@ -164,8 +189,10 @@ try {
     </div>
     <details>
         <summary>ER-диаграмма базы данных</summary>
+        <p>Одна строка таблицы <code>msgs</code> хранит одно сообщение.
+            Ключ <code>id</code> задаёт порядок записей и позволяет удалить ровно одну из них.</p>
         <img src="msgs.png" alt="Таблица msgs. Первичный ключ id, поля name, email и msg.">
-        <a href="msgs.puml" download>Скачать исходник PlantUML</a>
+        <a href="msgs.puml" download>Скачать исходник PlantUML</a> · <a href="schema.sql" download>Скачать SQL-схему</a>
     </details>
 </main>
 </body>
