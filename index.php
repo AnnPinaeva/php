@@ -48,6 +48,27 @@
 		<li><a href="site/index.php"><strong>Задание IV. Макет сайта (site/index.php)</strong></a></li>
 	</ul>
 
+	<h2>Лабораторная работа №4</h2>
+	<ul>
+		<li><a href="lab4/site/index.php">Задание I. Сайт школы и навигация через GET</a></li>
+		<li><a href="lab4/site/index.php?id=table">Задание II. Таблица умножения через POST</a></li>
+		<li><a href="lab4/calculator.php">Задание III. Калькулятор (calculator.php)</a> · <a href="lab4/site/index.php?id=calc">На сайте школы</a></li>
+	</ul>
+
+	<h2>Лабораторная работа №5</h2>
+	<ul>
+		<li><a href="lab5/file.php">Задание I. Гостевая книга в текстовом файле</a></li>
+		<li><a href="lab5/upload.php">Задание II. Загрузка JPEG на сервер</a></li>
+		<li><a href="lab5/upload/">Задание III. Галерея изображений</a></li>
+		<li><a href="lab4/site/index.php?id=contact">Задание IV. Обратная связь на сайте школы</a></li>
+	</ul>
+
+	<h2>Лабораторная работа №6</h2>
+	<ul>
+		<li><a href="lab6/cookie.php">Задание I. Счётчик посещений и cookie</a></li>
+		<li><a href="lab6/page1.php">Задание II. История переходов в сессии</a></li>
+	</ul>
+
 	<h2>Лабораторная работа №7</h2>
 	<ul>
 		<li><a href="lab7/users.php">Объектно-ориентированное программирование (users.php)</a></li>
