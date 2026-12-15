@@ -1,6 +1,10 @@
+<?php
+declare(strict_types=1);
+?>
+    </main>
     <footer>
         <hr>
-        <p>&copy; <?= date('Y') ?> Все права защищены. Лабораторная работа.</p>
+        <p>&copy; <?= getdate()['year'] ?> Все права защищены. Лабораторная работа.</p>
     </footer>
 </body>
 </html>
