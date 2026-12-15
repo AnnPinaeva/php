@@ -4,6 +4,11 @@ declare(strict_types=1);
 use App\Classes\User;
 use App\Classes\SuperUser;
 
+/**
+ * Загружает классы App из каталога src по полному имени класса.
+ *
+ * @param string $class Имя класса вместе с пространством имён.
+ */
 spl_autoload_register(static function (string $class): void {
     $prefix = 'App\\';
     if (!str_starts_with($class, $prefix)) {
@@ -27,23 +32,38 @@ $user = new SuperUser('Алексей', 'alex', 'demo-4', 'Администра�
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Лабораторная работа №7 — Пользователи</title>
-    <style>
-        body { max-width: 44rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.6 Arial, sans-serif; color: #24364b; }
-        h2 { margin-top: 2rem; color: #216592; border-bottom: 1px solid #cad9e5; }
-        li, p { margin: .5rem 0; }
-    </style>
+    <title>Лабораторная №7 — Объектно-ориентированное программирование</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Пользователи</h1>
-    <ul>
-        <li><?php $user1->showInfo(); ?></li>
-        <li><?php $user2->showInfo(); ?></li>
-        <li><?php $user3->showInfo(); ?></li>
-        <li><?php $user->showInfo(); ?></li>
-    </ul>
-
-    <h2>Удаление объектов</h2>
-    <?php unset($user1, $user2, $user3, $user); ?>
+<main>
+    <nav><a href="../index.php">Все работы</a></nav>
+    <p class="label">Лабораторная работа №7</p>
+    <h1>Объектно-ориентированное программирование</h1>
+    <h2>Ход работы</h2>
+    <ol class="steps">
+        <li><a href="task1/users.php"><span>01</span> Класс User</a></li>
+        <li><a href="task2/users.php"><span>02</span> Конструктор и деструктор</a></li>
+        <li><a href="task3/users.php"><span>03</span> Наследование</a></li>
+        <li><a href="task4/users.php"><span>04</span> Пространство имён</a></li>
+        <li><a href="task5/users.php"><span>05</span> Автозагрузка</a></li>
+        <li><a href="task6/index.html"><span>06</span> Диаграмма классов</a></li>
+    </ol>
+    <section>
+        <h2>Пользователи</h2>
+        <ul>
+            <li><?php $user1->showInfo(); ?></li>
+            <li><?php $user2->showInfo(); ?></li>
+            <li><?php $user3->showInfo(); ?></li>
+            <li><?php $user->showInfo(); ?></li>
+        </ul>
+        <h2>Удаление объектов</h2>
+        <?php unset($user1, $user2, $user3, $user); ?>
+    </section>
+    <footer>
+        <a href="https://github.com/AnnPinaeva/php/blob/main/lab7/users.php">Исходный код</a>
+        <a href="task6/index.html">Диаграмма классов →</a>
+    </footer>
+</main>
 </body>
 </html>
