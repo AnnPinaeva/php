@@ -48,6 +48,16 @@
 		<li><a href="site/index.php"><strong>Задание IV. Макет сайта (site/index.php)</strong></a></li>
 	</ul>
 
+	<h2>Лабораторная работа №7</h2>
+	<ul>
+		<li><a href="lab7/users.php">Объектно-ориентированное программирование (users.php)</a></li>
+	</ul>
+
+	<h2>Лабораторная работа №8</h2>
+	<ul>
+		<li><a href="lab8/gbook.php">Гостевая книга на MySQL (gbook.php)</a></li>
+	</ul>
+
 	<h2>Дополнительные файлы</h2>
 	<ul>
 		<li><a href="phpinfo.php" target="_blank">Информация о PHP (phpinfo.php)</a></li>
