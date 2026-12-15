@@ -1,19 +1,5 @@
 <?php
 declare(strict_types=1);
 ?>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?></title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <div class="logo">
-            <img src="logo.png" alt="Логотип" width="50">
-            <h1><?= $header ?></h1>
-        </div>
-    </header>
-    <main class="content">
+<a href="index.php"><img src="logo.png" width="130" height="80" alt="Наша школа"></a>
+<span>Приходите к нам учиться</span>
