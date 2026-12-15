@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam classBackgroundColor #F4F8FC
+skinparam classBorderColor #216592
+skinparam ArrowColor #216592
+
+package "App\Classes" {
+    class User {
+        +name : string
+        +login : string
+        -password : string
+        +__construct(name : string, login : string, password : string)
+        +showInfo() : void
+        +__destruct()
+    }
+
+    class SuperUser {
+        +role : string
+        +__construct(name : string, login : string, password : string, role : string)
+        +showInfo() : void
+    }
+
+    User <|-- SuperUser
+}
+@enduml
