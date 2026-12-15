@@ -1,0 +1,19 @@
+@startuml
+!pragma layout smetana
+hide circle
+skinparam shadowing false
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #215847
+skinparam classHeaderBackgroundColor #E1EFE8
+skinparam classFontColor #163F35
+skinparam classFontSize 17
+skinparam classAttributeFontSize 15
+skinparam dpi 170
+entity "msgs" as msgs {
+    * id : SERIAL <<PK>>
+    --
+    * name : VARCHAR(100)
+    * email : VARCHAR(100)
+    * msg : TEXT
+}
+@enduml
