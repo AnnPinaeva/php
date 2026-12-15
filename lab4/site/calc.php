@@ -1,58 +1,55 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Калькулятор</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <!-- Верхняя часть страницы -->
-    <img src="logo.png" width="130" height="80" alt="Наш логотип" class="logo">
-    <span class="slogan">приходите к нам учиться</span>
-    <!-- Верхняя часть страницы -->
-  </header>
-  <section>
-    <!-- Заголовок -->
-    <h1>Калькулятор школьника</h1>
-    <!-- Заголовок -->
-    <!-- Область основного контента -->
-    <form>
-      <label>Число 1:</label>
-      <br>
-      <input name='num1' type='text'>
-      <br>
-      <label>Оператор: </label>
-      <br>
-      <input name='operator' type='text'>
-      <br>
-      <label>Число 2: </label>
-      <br>
-      <input name='num2' type='text'>
-      <br>
-      <br>
-      <input type='submit' value='Считать'>
-    </form>
-    <!-- Область основного контента -->
-  </section>
-  <nav>
-    <h2>Навигация по сайту</h2>
-    <!-- Меню -->
-    <ul>
-      <li><a href='index.php'>Домой</a></li>
-      <li><a href='about.php'>О нас</a></li>
-      <li><a href='contact.php'>Контакты</a></li>
-      <li><a href='table.php'>Таблица умножения</a></li>
-      <li><a href='calc.php'>Калькулятор</a></li>
-    </ul>
-    <!-- Меню -->
-  </nav>
-  <footer>
-    <!-- Нижняя часть страницы -->
-    &copy; Супер Мега Веб-мастер, 2000 &ndash; 20xx
-    <!-- Нижняя часть страницы -->
-  </footer>
-</body>
-</html>
+<?php
+declare(strict_types=1);
+
+if (!function_exists('postText')) {
+    header('Location: index.php?id=calc');
+    exit;
+}
+
+// III.1. Проверяем операнды и выполняем выбранное действие.
+$num1 = postText('num1');
+$num2 = postText('num2');
+$operator = isset($_POST['operator']) ? postText('operator') : '+';
+$operators = ['+', '-', '*', '/'];
+$result = null;
+$error = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $a = str_replace(',', '.', $num1);
+    $b = str_replace(',', '.', $num2);
+    if (!is_numeric($a) || !is_numeric($b) || !is_finite((float) $a) || !is_finite((float) $b)) {
+        $error = 'Введите два числа.';
+    } elseif (!isset($_POST['operator']) || !in_array($operator, $operators, true)) {
+        $error = 'Выберите действие из списка.';
+    } elseif ($operator === '/' && (float) $b === 0.0) {
+        $error = 'На ноль делить нельзя.';
+    } else {
+        $result = match ($operator) {
+            '+' => $a + $b,
+            '-' => $a - $b,
+            '*' => $a * $b,
+            '/' => $a / $b,
+        };
+        if (!is_finite($result)) {
+            $error = 'Результат выходит за пределы допустимого диапазона.';
+        }
+    }
+}
+?>
+<!-- III.2. Ноль также является результатом. -->
+<?php if ($error !== ''): ?>
+    <p role="alert"><?= $error ?></p>
+<?php elseif ($result !== null): ?>
+    <p class="answer">Результат: <output><?= $result ?></output></p>
+<?php endif; ?>
+<form class="line" action="<?= escape($_SERVER['REQUEST_URI']) ?>" method="post">
+    <label for="num1">Число 1<input type="text" name="num1" id="num1" required value="<?= escape($num1) ?>"></label>
+    <label for="operator">Оператор
+        <select name="operator" id="operator">
+            <?php foreach ($operators as $sign): ?>
+                <option value="<?= $sign ?>" <?= $operator === $sign ? 'selected' : '' ?>><?= $sign ?></option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+    <label for="num2">Число 2<input type="text" name="num2" id="num2" required value="<?= escape($num2) ?>"></label>
+    <button type="submit">Считать!</button>
+</form>

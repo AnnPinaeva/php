@@ -1,6 +1,4 @@
-    <hr>
-    <footer>
-        <p>&copy; <?= date('Y') ?> Все права защищены.</p>
-    </footer>
-</body>
-</html>
+<?php
+declare(strict_types=1);
+?>
+<footer><?php include __DIR__ . '/inc/bottom.inc.php'; ?></footer>
