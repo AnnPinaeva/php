@@ -2,11 +2,11 @@
 declare(strict_types=1);
 
 $menuItems = [
-    '../index.php' => 'Главная',
-    '../about.php' => 'О нас',
-    '../contact.php' => 'Контакты',
-    '../calc.php' => 'Калькулятор',
-    '../table.php' => 'Таблица'
+    'index.php'            => 'Главная',
+    'index.php?id=about'   => 'О нас',
+    'index.php?id=contact' => 'Контакты',
+    'index.php?id=calc'    => 'Калькулятор',
+    'index.php?id=table'   => 'Таблица'
 ];
 ?>
 <nav class="main-menu">
