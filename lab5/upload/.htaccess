@@ -1,0 +1,4 @@
+# Для просмотра каталога из задания «Options All +Indexes»
+# достаточно включить Indexes, сохранив остальные настройки хостинга.
+Options +Indexes
+DirectoryIndex index.php
