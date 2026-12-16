@@ -7,8 +7,16 @@ if (!function_exists('postText')) {
 }
 
 // III.1. Проверяем операнды и выполняем выбранное действие.
-$num1 = postText('num1');
-$num2 = postText('num2');
+/** Принимает обычную десятичную запись без букв и экспоненты. */
+function calculatorNumber(string $field): string
+{
+    $value = $_POST[$field] ?? '';
+    return is_string($value) && preg_match('/^-?(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)$/D', $value)
+        ? $value : '';
+}
+
+$num1 = calculatorNumber('num1');
+$num2 = calculatorNumber('num2');
 $operator = isset($_POST['operator']) ? postText('operator') : '+';
 $operators = ['+', '-', '*', '/'];
 $result = null;
@@ -42,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p class="answer">Результат: <output><?= $result ?></output></p>
 <?php endif; ?>
 <form class="line" action="<?= escape($_SERVER['REQUEST_URI']) ?>" method="post">
-    <label for="num1">Число 1<input type="text" name="num1" id="num1" required value="<?= escape($num1) ?>"></label>
+    <label for="num1">Число 1<input type="text" inputmode="decimal" name="num1" id="num1" required value="<?= escape($num1) ?>"></label>
     <label for="operator">Оператор
         <select name="operator" id="operator">
             <?php foreach ($operators as $sign): ?>
@@ -50,6 +58,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endforeach; ?>
         </select>
     </label>
-    <label for="num2">Число 2<input type="text" name="num2" id="num2" required value="<?= escape($num2) ?>"></label>
+    <label for="num2">Число 2<input type="text" inputmode="decimal" name="num2" id="num2" required value="<?= escape($num2) ?>"></label>
     <button type="submit">Считать!</button>
 </form>
+<script>
+// При наборе разрешаем также промежуточные значения, например «-» и «0,».
+for (const field of document.querySelectorAll('#num1, #num2')) {
+    const decimal = /^-?[0-9]*(?:[.,][0-9]*)?$/;
+    let previous = field.value;
+
+    field.addEventListener('beforeinput', event => {
+        if (event.data == null) return;
+        const next = field.value.slice(0, field.selectionStart)
+            + event.data + field.value.slice(field.selectionEnd);
+        if (!decimal.test(next)) event.preventDefault();
+    });
+
+    // Вставку и автозаполнение не всегда можно отменить в beforeinput.
+    field.addEventListener('input', () => {
+        if (decimal.test(field.value)) {
+            previous = field.value;
+        } else {
+            field.value = previous;
+        }
+    });
+}
+</script>
